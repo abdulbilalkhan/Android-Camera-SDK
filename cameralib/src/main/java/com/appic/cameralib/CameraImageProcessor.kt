@@ -37,6 +37,13 @@ object CameraImageProcessor {
         return orient(bitmap, orientation)
     }
 
+    /** Crop a rectangular region after validating all bounds. */
+    fun crop(source: Bitmap, left: Int, top: Int, width: Int, height: Int): Bitmap {
+        require(left >= 0 && top >= 0 && width > 0 && height > 0)
+        require(left + width <= source.width && top + height <= source.height) { "Crop bounds exceed image dimensions" }
+        return Bitmap.createBitmap(source, left, top, width, height)
+    }
+
     fun resize(source: Bitmap, maxWidth: Int, maxHeight: Int): Bitmap {
         require(maxWidth > 0 && maxHeight > 0)
         val scale = min(1f, min(maxWidth.toFloat() / source.width, maxHeight.toFloat() / source.height))

@@ -89,7 +89,7 @@ class CameraController(context: Context) {
         val options = ImageCapture.OutputFileOptions.Builder(outputFile).build()
         capture.takePicture(options, mainExecutor, object : ImageCapture.OnImageSavedCallback {
             override fun onImageSaved(result: ImageCapture.OutputFileResults) = onSaved(outputFile)
-            override fun onError(exception: ImageCaptureException) = onError(exception)
+            override fun onError(exception: ImageCaptureException) = onError.invoke(exception)
         })
     }
 
