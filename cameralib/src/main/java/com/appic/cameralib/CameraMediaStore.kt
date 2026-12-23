@@ -15,6 +15,9 @@ object CameraMediaStore {
     @Throws(IOException::class)
     fun saveImage(context: Context, bitmap: Bitmap, displayName: String, quality: Int = 92): Uri {
         require(quality in 0..100)
+        require(Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            "Shared-gallery saving through this helper requires Android 10+. On older Android versions use appSpecificImageFile or implement a host-app permission flow."
+        }
         val resolver = context.contentResolver
         val values = ContentValues().apply {
             put(MediaStore.Images.Media.DISPLAY_NAME, ensureExtension(displayName, ".jpg"))
