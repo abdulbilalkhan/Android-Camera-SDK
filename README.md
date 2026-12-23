@@ -1,6 +1,6 @@
 # CameraLib
 
-Reusable Kotlin Android camera and document-capture library. This branch migrates the original Java application project to an Android Library (AAR).
+Reusable Kotlin Android camera and document-capture library, distributed as an Android Library (AAR).
 
 ## Stack
 - Android Gradle Plugin 8.13.2, Gradle 8.13, Kotlin 2.2.21
@@ -9,7 +9,7 @@ Reusable Kotlin Android camera and document-capture library. This branch migrate
 - ML Kit on-device Text Recognition
 - Scoped Storage / MediaStore; no broad media permission declarations
 
-## Features implemented
+## Features
 - Lifecycle-bound CameraX preview and still capture
 - Front/back lens selection, torch, zoom and tap-to-focus
 - Silent video capture with quality fallback
@@ -18,16 +18,16 @@ Reusable Kotlin Android camera and document-capture library. This branch migrate
 - On-device OCR with PAN/Aadhaar-like/DOB/driving-licence pattern extraction
 
 ## Add the module
-~~~kotlin
+```kotlin
 dependencies {
     implementation(project(":cameralib"))
 }
-~~~
+```
 
 ## Camera integration
 The consuming app owns a PreviewView and requests CAMERA permission at runtime using the Activity Result API. Example:
 
-~~~kotlin
+```kotlin
 val camera = CameraController(this)
 camera.bindToLifecycle(
     owner = this,
@@ -35,14 +35,14 @@ camera.bindToLifecycle(
     onBound = { boundCamera -> /* ready */ },
     onError = { error -> /* report */ }
 )
-~~~
+```
 
 Capture:
 
-~~~kotlin
+```kotlin
 val output = CameraMediaStore.appSpecificImageFile(this, "kyc-front")
 camera.takePhoto(output, onSaved = { file -> /* process file */ }, onError = { /* handle */ })
-~~~
+```
 
 Use setZoomRatio(2f), setTorch(true), focusAt(previewView, x, y), startVideo(file) and stopVideo() as required. Call release() when the screen is permanently disposed.
 
@@ -61,8 +61,5 @@ Use androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia fo
 ## OCR and privacy
 CameraOcr.recognize(context, uri, onSuccess, onFailure) performs on-device recognition. Pattern matches are extraction hints, not identity verification. Validate documents through an appropriate trusted service. Do not log OCR text, document numbers, image bytes or Base64 payloads.
 
-## Migration notes
-The old Java application sources remain in the repository as legacy reference but are no longer included in the Gradle build. The reusable module is :cameralib. Existing consumers must migrate to the new Kotlin API. No FileProvider authority is hard-coded or exported.
-
 ## Validation
-Run ./gradlew :cameralib:testDebugUnitTest :cameralib:assembleRelease with JDK 17 and Android SDK 36 before merging. This branch has not yet been built on a physical device. Add publication coordinates and a license before distributing the AAR.
+Run `./gradlew :cameralib:testDebugUnitTest :cameralib:assembleRelease` with JDK 17 and Android SDK 36. Automated CI covers these tasks; physical-device camera testing is still required before production rollout. Add publication coordinates and a license before distributing the AAR.
